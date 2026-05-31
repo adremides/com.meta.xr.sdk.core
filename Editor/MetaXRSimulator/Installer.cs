@@ -84,6 +84,12 @@ namespace Meta.XR.Simulator.Editor
 #elif UNITY_EDITOR_OSX
             var downloadedInstallerPath =
                             Path.Combine(XRSimConstants.DownloadFolderPath, $"meta_xr_simulator.dmg");
+#else
+            // Meta XR Simulator is only distributed for Windows / macOS. This
+            // function is never invoked at runtime on Linux, but the variable
+            // must be declared for the file to compile under UNITY_EDITOR_LINUX
+            // (upstream SDK bug — the original #if/#elif had no Linux branch).
+            var downloadedInstallerPath = string.Empty;
 #endif
             if (!await DownloadInstaller(downloadedInstallerPath, downloadUrl, errorMessage =>
                 {
